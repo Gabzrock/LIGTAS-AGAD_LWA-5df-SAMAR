@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Rainfall forecast(SAMAR)</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Day Rainfall Forecast (mm) - Ligtas Agad</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <div class="title-box">
+                <h1 class="forecast-title">5-Day Rainfall Forecast (mm)</h1>
+                <p class="forecast-subtitle" id="data-datetime"></p>
+            </div>
+        </header>
+
+        <section class="data-section">
+            <table id="rainfall-table">
+                <thead>
+                    </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+
+        <footer class="advisory-footer">
+            <div class="legend-area">
+                <p class="legend-title">Color-coding based on Rainfall Warning System of PAGASA</p>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-label yellow-bg">Moderate to Heavy</span>
+                        <span class="legend-value yellow-text">50-100mm</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-label orange-bg">Heavy to Intense</span>
+                        <span class="legend-value orange-text">100-200mm</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-label red-bg">Intense to Severe</span>
+                        <span class="legend-value red-text">&gt;200mm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-area">
+                <p class="data-source">Data Source: **Weather Underground**</p>
+
+                 <footer>
+      <img src="https://raw.githubusercontent.com/Gabzrock/GE_experiments/refs/heads/main/advisory_footer.png" alt="Landslide Advisory Project Information and Contact Links" id="static-footer-image">
+    </footer> 
+              
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

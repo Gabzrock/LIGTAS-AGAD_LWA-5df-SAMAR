@@ -1,0 +1,271 @@
+/* General & Body Styles */
+/* style.css */
+
+/* Update the body selector */
+body {
+    font-family: 'Arial', sans-serif;
+    color: #f8f9fa; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #212529;
+    
+    /* --- BASE FONT SIZE REDUCTION --- */
+    font-size: 15px; /* Change from default 16px (or whatever was set before) to 15px */
+    /* If you used a percentage: font-size: 90%; */
+    /* --- END BASE FONT SIZE REDUCTION --- */
+}
+
+
+
+/* Update the .container selector */
+.container {
+    width: 60%;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+
+    /* EXISTING background image and blend properties... */
+    background-image: url('https://raw.githubusercontent.com/Gabzrock/GE_experiments/refs/heads/main/advisorybg.png');
+    background-color: #0c1a26;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+
+    /* --- GLOBAL SCALING TRANSFORMATION --- */
+    transform: scale(0.9); /* Reduces the size of all elements inside by 10% */
+    transform-origin: top center; /* Ensures the scaling starts from the top center */
+    margin-bottom: 50px; /* Increase margin to prevent transformed content from being cut off */
+    /* --- END GLOBAL SCALING --- */
+}
+
+/* ... (Keep the rest of your CSS styles for the body, header, table, etc.) ... */
+
+/* Header Styling */
+.main-header {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.title-box {
+    background-color: #1a2024; /* Very dark background for the title box */
+    padding: 15px 10px;
+    border-radius: 6px;
+}
+
+.forecast-title {
+    color: #ffc107; /* Yellow color for the main title */
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 0;
+}
+
+.forecast-subtitle {
+    color: #dee2e6;
+    font-size: 1.1em;
+    margin: 5px 0 0;
+}
+
+/* Table Styling */
+.data-section {
+    margin: 20px 0;
+}
+
+/* 1. New Responsive Container for the Table */
+.data-section {
+    margin: 20px 0;
+    /* Key addition: Allows the content inside to overflow horizontally, 
+       but only within this container, adding a scrollbar */
+    overflow-x: auto; 
+    /* Ensures the container takes full available width */
+    width: 100%;
+}
+
+#rainfall-table {
+    /* Set a minimum width for the table to prevent it from collapsing, 
+       forcing the horizontal scrollbar to appear in the container */
+    min-width: 700px; 
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+/* 2. Media Query for Mobile Optimization */
+@media screen and (max-width: 600px) {
+    
+    .container {
+        /* Reduce side padding for maximum screen usage on mobile */
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    .forecast-title {
+        /* Shrink title size for readability */
+        font-size: 1.6em;
+    }
+
+    .forecast-subtitle {
+        font-size: 0.9em;
+    }
+
+    #rainfall-table {
+        /* Reduce font size inside the table */
+        font-size: 0.8em; 
+    }
+
+    #rainfall-table th, 
+    #rainfall-table td {
+        /* Reduce padding inside cells */
+        padding: 8px 6px; 
+    }
+    
+    .legend-items {
+        /* Stack legend items vertically on small screens */
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .project-info {
+        /* Stack logo and text vertically or center content */
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .project-info img {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+/* ... (Keep existing styles for headers, cells, colors, etc.) ... */
+/* Table Header Styles (Dark Blue/Teal) */
+#rainfall-table th {
+    padding: 15px 10px;
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #495057;
+}
+
+#rainfall-table th:first-child {
+    text-align: left;
+    width: 25%;
+}
+
+/* Table Body Styles */
+#rainfall-table td {
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid #495057;
+    color: #f8f9fa;
+}
+
+#rainfall-table td:first-child {
+    text-align: left;
+    font-weight: bold;
+    background-color: #2c3136; /* Slightly different shade for station name column */
+}
+
+/* --- CONDITIONAL COLOR CODING (Applied to TD) --- */
+
+/* Yellow: 50 - 100 mm */
+.color-yellow {
+    background-color: #ffc107; /* Matches the color in the legend */
+    color: #333;
+    font-weight: bold;
+}
+
+/* Orange: 100 - 200 mm */
+.color-orange {
+    background-color: #fd7e14; /* Standard orange */
+    color: white;
+    font-weight: bold;
+}
+
+/* Red: > 200 mm */
+.color-red {
+    background-color: #dc3545; /* Standard red */
+    color: white;
+    font-weight: bold;
+}
+
+/* Footer & Legend Styling */
+.advisory-footer {
+    padding: 20px 0;
+}
+
+.legend-area {
+    background-color: #2c3136;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.legend-title {
+    font-size: 0.85em;
+    font-style: italic;
+    margin-bottom: 10px;
+    color: #adb5bd;
+}
+
+.legend-items {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    font-size: 0.9em;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.legend-label {
+    padding: 5px 8px;
+    color: #333;
+    font-weight: bold;
+}
+
+.legend-value {
+    padding: 5px 8px;
+    font-weight: bold;
+}
+
+/* Legend Colors (Labels) */
+.yellow-bg { background-color: #ffc107; }
+.orange-bg { background-color: #fd7e14; color: white; }
+.red-bg { background-color: #dc3545; color: white; }
+
+/* Legend Colors (Values) */
+.yellow-text { color: #ffc107; }
+.orange-text { color: #fd7e14; }
+.red-text { color: #dc3545; }
+
+/* Info Area */
+.data-source {
+    text-align: right;
+    font-style: italic;
+    color: #adb5bd;
+    margin-bottom: 20px;
+}
+footer {
+    /* Reset basic footer container properties */
+    border-top: 1px solid #334a66; 
+    padding-top: 15px;
+    margin-top: 20px;
+    
+    /* Ensure the footer image takes up the space */
+    display: block; 
+    text-align: center; /* Center the image if it's smaller than the footer */
+}
+
+#static-footer-image {
+    width: 100%; /* Make the image span the full width of the advisory container */
+    height: auto; /* Maintain aspect ratio */
+    display: block;
+}
